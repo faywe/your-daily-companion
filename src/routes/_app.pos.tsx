@@ -163,7 +163,7 @@ function PosTab() {
                 <span>#{i + 1}</span>
                 <span className="text-success">+24%</span>
               </div>
-              <div className={`mt-1 grid h-14 w-full place-items-center rounded-xl text-2xl ${p.tint}`}>{p.emoji}</div>
+              <img src={p.image} alt={p.name} loading="lazy" className="mt-1 h-20 w-full rounded-xl object-cover" />
               <div className="mt-2 line-clamp-1 text-sm font-semibold">{p.name}</div>
               <div className="text-[11px] text-muted-foreground">{fmt(p.price)}</div>
             </div>
