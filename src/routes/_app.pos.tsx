@@ -107,6 +107,7 @@ function PosTab() {
         <div className="flex gap-2 overflow-x-auto px-5 no-scrollbar">
           {categories.map((c) => {
             const active = cat === c.id;
+            const Icon = c.Icon;
             return (
               <button
                 key={c.id}
@@ -115,7 +116,7 @@ function PosTab() {
                   active ? "bg-foreground text-background" : "border border-border bg-card text-muted-foreground"
                 }`}
               >
-                <span className="text-sm">{c.icon}</span>
+                <Icon className="size-3.5" />
                 {c.name}
                 <span className={`rounded-full px-1.5 py-0.5 font-mono text-[9px] ${active ? "bg-white/15" : "bg-muted"}`}>
                   {c.count}
