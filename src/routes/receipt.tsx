@@ -3,6 +3,7 @@ import { Check, Mail, Printer, MessageCircle, Hexagon } from "lucide-react";
 import { useEffect, useMemo } from "react";
 import { useCart, cart, cartTotals } from "@/lib/cart-store";
 import { fmt } from "@/lib/pos-data";
+import { ClientOnly } from "@/components/pos/client-only";
 
 export const Route = createFileRoute("/receipt")({
   head: () => ({
