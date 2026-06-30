@@ -14,7 +14,7 @@ export const Route = createFileRoute("/receipt")({
   component: ReceiptPage,
 });
 
-function ReceiptPage() {
+function ReceiptPageInner() {
   const state = useCart();
   // freeze totals at first render so clearing the cart later doesn't zero the receipt
   const frozen = useMemo(() => ({ items: state.items, totals: cartTotals(state), discountPct: state.discountPct, taxPct: state.taxPct }), []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -131,4 +131,9 @@ function ActionTile({ icon: Icon, label }: { icon: typeof Mail; label: string })
       <Icon className="size-4 text-primary" /> {label}
     </button>
   );
+}
+
+
+function ReceiptPage() {
+  return <ClientOnly fallback={<div className="min-h-screen bg-muted/40" />}><ReceiptPageInner /></ClientOnly>;
 }

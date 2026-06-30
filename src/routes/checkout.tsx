@@ -3,6 +3,7 @@ import { Receipt, ChevronRight, ShieldCheck } from "lucide-react";
 import { useCart, cartTotals } from "@/lib/cart-store";
 import { customers, fmt } from "@/lib/pos-data";
 import { ScreenHeader } from "@/components/pos/screen-header";
+import { ClientOnly } from "@/components/pos/client-only";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/checkout")({
   component: Checkout,
 });
 
-function Checkout() {
+function CheckoutInner() {
   const state = useCart();
   const t = cartTotals(state);
   const nav = useNavigate();
@@ -115,4 +116,9 @@ function Row({ label, value }: { label: string; value: string }) {
       <span className="font-semibold">{value}</span>
     </div>
   );
+}
+
+
+function Checkout() {
+  return <ClientOnly fallback={<div className="min-h-screen bg-muted/40" />}><CheckoutInner /></ClientOnly>;
 }

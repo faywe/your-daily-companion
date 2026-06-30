@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCart, cartTotals } from "@/lib/cart-store";
 import { fmt } from "@/lib/pos-data";
 import { ScreenHeader } from "@/components/pos/screen-header";
+import { ClientOnly } from "@/components/pos/client-only";
 
 export const Route = createFileRoute("/payment")({
   head: () => ({
@@ -22,7 +23,7 @@ const methods = [
   { id: "qr", label: "QR / link", desc: "Scan to pay", icon: QrCode, tint: "bg-amber-50 text-amber-700" },
 ] as const;
 
-function Payment() {
+function PaymentInner() {
   const state = useCart();
   const t = cartTotals(state);
   const nav = useNavigate();
@@ -100,4 +101,9 @@ function Payment() {
       </div>
     </div>
   );
+}
+
+
+function Payment() {
+  return <ClientOnly fallback={<div className="min-h-screen bg-muted/40" />}><PaymentInner /></ClientOnly>;
 }

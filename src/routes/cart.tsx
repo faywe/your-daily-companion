@@ -3,6 +3,7 @@ import { Minus, Plus, Trash2, UserPlus, Tag, ShoppingBag } from "lucide-react";
 import { useCart, cart, cartTotals } from "@/lib/cart-store";
 import { customers, fmt } from "@/lib/pos-data";
 import { ScreenHeader } from "@/components/pos/screen-header";
+import { ClientOnly } from "@/components/pos/client-only";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/cart")({
   component: Cart,
 });
 
-function Cart() {
+function CartInner() {
   const state = useCart();
   const nav = useNavigate();
   const t = cartTotals(state);
@@ -161,4 +162,9 @@ function Empty() {
       </div>
     </div>
   );
+}
+
+
+function Cart() {
+  return <ClientOnly fallback={<div className="min-h-screen bg-muted/40" />}><CartInner /></ClientOnly>;
 }
