@@ -64,7 +64,7 @@ function Inventory() {
           const cat = categories.find((c) => c.id === p.category);
           return (
             <div key={p.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-soft">
-              <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl ${p.tint}`}>{p.emoji}</div>
+              <img src={p.image} alt={p.name} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold">{p.name}</div>
                 <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px] text-muted-foreground">
