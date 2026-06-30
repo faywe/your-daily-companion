@@ -89,16 +89,19 @@ function Reports() {
       <div className="mt-6 px-5">
         <h3 className="text-sm font-semibold">Top products</h3>
         <div className="mt-3 space-y-2">
-          {bestSellers.map((p, i) => (
-            <div key={p.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-soft">
-              <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xl ${p.tint}`}>{p.emoji}</div>
-              <div className="min-w-0">
-                <div className="truncate text-sm font-semibold">{p.name}</div>
-                <div className="text-[11px] text-muted-foreground">Rank #{i + 1} · {Math.floor(Math.random() * 40) + 20} sold</div>
+          {bestSellers.map((p, i) => {
+            const sold = [48, 42, 36, 31, 27][i] ?? 20;
+            return (
+              <div key={p.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-soft">
+                <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xl ${p.tint}`}>{p.emoji}</div>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-semibold">{p.name}</div>
+                  <div className="text-[11px] text-muted-foreground">Rank #{i + 1} · {sold} sold</div>
+                </div>
+                <div className="text-right text-sm font-bold">{fmt(p.price * sold)}</div>
               </div>
-              <div className="text-right text-sm font-bold">{fmt(p.price * (40 - i * 4))}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
