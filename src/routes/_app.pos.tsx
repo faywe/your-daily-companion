@@ -131,7 +131,7 @@ function PosTab() {
       <section className="mt-4 grid grid-cols-2 gap-3 px-5">
         {filtered.map((p) => (
           <article key={p.id} className="rounded-2xl border border-border bg-card p-3 shadow-soft">
-            <div className={`flex h-20 w-full items-center justify-center rounded-xl text-4xl ${p.tint}`}>{p.emoji}</div>
+            <img src={p.image} alt={p.name} loading="lazy" className="h-24 w-full rounded-xl object-cover" />
             <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-wider text-muted-foreground">
               <span>{categories.find((c) => c.id === p.category)?.name}</span>
               {p.stock <= 10 && <span className="font-semibold text-destructive">Low</span>}
