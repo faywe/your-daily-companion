@@ -91,7 +91,7 @@ function Reports() {
             const sold = [48, 42, 36, 31, 27][i] ?? 20;
             return (
               <div key={p.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-3.5 shadow-soft">
-                <div className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-xl ${p.tint}`}>{p.emoji}</div>
+                <img src={p.image} alt={p.name} loading="lazy" className="h-10 w-10 shrink-0 rounded-xl object-cover" />
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold">{p.name}</div>
                   <div className="text-[11px] text-muted-foreground">Rank #{i + 1} · {sold} sold</div>

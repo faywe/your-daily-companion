@@ -52,6 +52,7 @@ function AddProductPage() {
             <div className="mt-2 flex flex-wrap gap-2">
               {categories.filter((c) => c.id !== "all").map((c) => {
                 const active = cat === c.id;
+                const Icon = c.Icon;
                 return (
                   <button
                     key={c.id}
@@ -60,7 +61,7 @@ function AddProductPage() {
                       active ? "bg-foreground text-background" : "border border-border bg-card text-muted-foreground"
                     }`}
                   >
-                    <span>{c.icon}</span> {c.name}
+                    <Icon className="size-3.5" /> {c.name}
                   </button>
                 );
               })}

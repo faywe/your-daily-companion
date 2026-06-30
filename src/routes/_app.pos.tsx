@@ -107,6 +107,7 @@ function PosTab() {
         <div className="flex gap-2 overflow-x-auto px-5 no-scrollbar">
           {categories.map((c) => {
             const active = cat === c.id;
+            const Icon = c.Icon;
             return (
               <button
                 key={c.id}
@@ -115,7 +116,7 @@ function PosTab() {
                   active ? "bg-foreground text-background" : "border border-border bg-card text-muted-foreground"
                 }`}
               >
-                <span className="text-sm">{c.icon}</span>
+                <Icon className="size-3.5" />
                 {c.name}
                 <span className={`rounded-full px-1.5 py-0.5 font-mono text-[9px] ${active ? "bg-white/15" : "bg-muted"}`}>
                   {c.count}
@@ -130,7 +131,7 @@ function PosTab() {
       <section className="mt-4 grid grid-cols-2 gap-3 px-5">
         {filtered.map((p) => (
           <article key={p.id} className="rounded-2xl border border-border bg-card p-3 shadow-soft">
-            <div className={`flex h-20 w-full items-center justify-center rounded-xl text-4xl ${p.tint}`}>{p.emoji}</div>
+            <img src={p.image} alt={p.name} loading="lazy" className="h-24 w-full rounded-xl object-cover" />
             <div className="mt-2 flex items-center justify-between text-[10px] uppercase tracking-wider text-muted-foreground">
               <span>{categories.find((c) => c.id === p.category)?.name}</span>
               {p.stock <= 10 && <span className="font-semibold text-destructive">Low</span>}
@@ -162,7 +163,7 @@ function PosTab() {
                 <span>#{i + 1}</span>
                 <span className="text-success">+24%</span>
               </div>
-              <div className={`mt-1 grid h-14 w-full place-items-center rounded-xl text-2xl ${p.tint}`}>{p.emoji}</div>
+              <img src={p.image} alt={p.name} loading="lazy" className="mt-1 h-20 w-full rounded-xl object-cover" />
               <div className="mt-2 line-clamp-1 text-sm font-semibold">{p.name}</div>
               <div className="text-[11px] text-muted-foreground">{fmt(p.price)}</div>
             </div>
