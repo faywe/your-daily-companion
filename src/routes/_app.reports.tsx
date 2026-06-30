@@ -58,18 +58,16 @@ function Reports() {
             </div>
           </div>
 
-          <div className="mt-5 grid h-40 grid-cols-7 items-end gap-3">
+          <div className="mt-5 flex h-44 items-end gap-3">
             {revenueByDay.map((d) => {
               const h = (d.sales / max) * 100;
               const tHit = d.sales >= d.target;
               return (
-                <div key={d.day} className="flex flex-col items-center gap-1.5">
-                  <div className="relative flex h-full w-full items-end">
-                    <div
-                      className={`w-full rounded-t-lg ${tHit ? "bg-gradient-primary shadow-crimson" : "bg-muted"}`}
-                      style={{ height: `${h}%` }}
-                    />
-                  </div>
+                <div key={d.day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+                  <div
+                    className={`w-full rounded-t-lg ${tHit ? "bg-gradient-primary shadow-crimson" : "bg-muted"}`}
+                    style={{ height: `${h}%` }}
+                  />
                   <span className="text-[10px] font-medium text-muted-foreground">{d.day}</span>
                 </div>
               );
