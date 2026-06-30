@@ -54,9 +54,7 @@ function CartInner() {
       <div className="mt-4 space-y-2 px-5">
         {state.items.map((i) => (
           <div key={i.product.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-soft">
-            <div className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-2xl ${i.product.tint}`}>
-              {i.product.emoji}
-            </div>
+            <img src={i.product.image} alt={i.product.name} loading="lazy" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold">{i.product.name}</div>
               <div className="text-[11px] text-muted-foreground">{fmt(i.product.price)} ea</div>
