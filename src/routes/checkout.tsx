@@ -47,7 +47,7 @@ function CheckoutInner() {
           <div className="mt-2 space-y-2">
             {state.items.map((i) => (
               <div key={i.product.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-                <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg text-lg ${i.product.tint}`}>{i.product.emoji}</div>
+                <img src={i.product.image} alt={i.product.name} loading="lazy" className="h-9 w-9 shrink-0 rounded-lg object-cover" />
                 <div className="min-w-0">
                   <div className="truncate text-sm font-medium">{i.product.name}</div>
                   <div className="text-[10px] text-muted-foreground">× {i.qty}</div>
